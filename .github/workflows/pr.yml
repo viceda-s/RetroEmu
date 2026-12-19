@@ -1,0 +1,40 @@
+name: PR checks
+
+# Complements build.yml and guard.yml, which already run on every PR to main.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  conventions:
+    name: Title and linked issue
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Conventional Commits title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # Squash merges use the PR title as the commit message on main.
+          # Project allow-list: the usual commitlint types. Add a type here if one is ever needed.
+          re='^(feat|fix|docs|chore|refactor|test|perf|ci|build|style|revert)(\([a-z0-9-]+\))?!?: .+'
+          if ! [[ "$TITLE" =~ $re ]]; then
+            echo "::error::PR title '$TITLE' must follow Conventional Commits, e.g. 'feat(cpu): add CB opcodes'."
+            exit 1
+          fi
+
+      - name: Linked issue
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # chore/docs/ci PRs may skip it; everything else must close an issue.
+          if [[ "$TITLE" =~ ^(chore|docs|ci)(\(|:|!) ]]; then exit 0; fi
+          if ! grep -qiwE '(close[sd]?|fix(e[sd])?|resolve[sd]?) +#[0-9]+' <<<"$BODY"; then
+            echo "::error::Link an issue in the PR body, e.g. 'Closes #12'."
+            exit 1
+          fi
