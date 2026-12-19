@@ -1,0 +1,24 @@
+name: Cubic Review
+
+# Same setup as aesa-app: cubic's automatic reviews are off in its settings and
+# it is asked explicitly, so only PRs into main are reviewed.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  request-review:
+    # Not for drafts or Dependabot (its token cannot comment).
+    if: >-
+      ${{ !github.event.pull_request.draft
+      && github.event.pull_request.user.login != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr comment "$PR_URL" --body '@cubic-dev-ai review'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
