@@ -1,0 +1,57 @@
+name: Bug report
+description: Emulation behaviour that does not match the hardware or the test ROMs
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area affected
+      options:
+        - cpu
+        - ppu / lcd
+        - mmu / memory map
+        - mbc / cartridge
+        - input
+        - gui / timing
+        - cgb
+        - bonus
+        - docs
+        - ci / tooling
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Paste the real output or a screenshot, not a summary.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the ROM path inside the test bundle (never a commercial ROM).
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - OS:
+        - Compiler / CMake version:
+        - SDL2 version:
+    validations:
+      required: true

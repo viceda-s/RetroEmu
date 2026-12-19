@@ -1,0 +1,7 @@
+# Force every issue through a template so the board stays consistent.
+blank_issues_enabled: false
+
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/viceda-s/RetroEmu/blob/main/CONTRIBUTING.md
+    about: Branch naming, commit convention, and the evidence expected on a pull request.

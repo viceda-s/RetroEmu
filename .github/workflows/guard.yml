@@ -1,0 +1,45 @@
+name: Repository guard
+
+# No path filter, so it always reports a status and is safe to mark as required.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: No ROMs, no oversized files
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Reject tracked ROMs, saves and boot images
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The subject forbids committing ROMs; the test bundle is extracted locally.
+          if git ls-files | grep -iE '\.(gb|gbc|sav|state|rtc)$'; then
+            echo "::error::ROM or emulator state tracked in git (files listed above)."
+            exit 1
+          fi
+
+      - name: Reject oversized files
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          while IFS= read -r file; do
+            [ -f "$file" ] || continue
+            size=$(stat -c %s "$file")
+            if [ "$size" -gt $((50 * 1024 * 1024)) ]; then
+              echo "::error file=${file}::$((size / 1024 / 1024)) MB exceeds 50 MB."
+              status=1
+            fi
+          done < <(git ls-files)
+          exit "$status"

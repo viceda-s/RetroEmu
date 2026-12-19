@@ -1,0 +1,55 @@
+name: Task
+description: Implementation work for a part of the subject
+title: "[area] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One task = one deliverable that can be reviewed on its own.
+        If a task cannot be validated by a test ROM or a capture, split it.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - cpu
+        - ppu / lcd
+        - mmu / memory map
+        - mbc / cartridge
+        - input
+        - gui / timing
+        - cgb
+        - bonus
+        - docs
+        - ci / tooling
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What needs to be built, and which part of the subject requires it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation
+      description: The test ROMs, commands or captures that prove it works.
+      render: shell
+    validations:
+      required: true

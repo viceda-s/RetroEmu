@@ -1,0 +1,23 @@
+# Build output
+build/
+/retroemu
+cmake-build-*/
+compile_commands.json
+
+# ROMs and emulator state. The subject forbids commercial ROMs in the repo; the
+# MIT test bundle (attachments/test-roms.zip) is extracted locally, not committed.
+test-roms/
+roms/
+*.gb
+*.gbc
+*.sav
+*.state
+*.rtc
+*.zip
+*.pdf
+
+# Editors and OS
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

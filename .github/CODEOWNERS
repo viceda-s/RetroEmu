@@ -1,0 +1,11 @@
+# Code ownership for RetroEmu. GitHub requests a review from the matching owner
+# automatically when a pull request touches these paths.
+# TODO: add the other group members, if any.
+
+*               @viceda-s
+
+/src/core/      @viceda-s
+/src/main.cpp   @viceda-s
+/tests/         @viceda-s
+/docs/          @viceda-s
+/.github/       @viceda-s
